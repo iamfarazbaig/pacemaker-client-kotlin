@@ -8,7 +8,6 @@ import java.util.*
  * This is the test class for User in the models package
  */
 class UserTest {
-    internal var pacemaker = PacemakerAPI() //uses default url
     internal var homer = User("homer", "simpson", "homer@simpson.com", "secret")
 
     /**
@@ -60,7 +59,7 @@ class UserTest {
     fun testToString() {
         val homer = User("homer", "simpson", "homer@simpson.com", "secret")
         kotlin.test.assertEquals(
-            "User(firstname=${homer.firstname}, lastname=${homer.lastname}, email=${homer.email}, password=${homer.password}, id=${homer.id}, friend=${homer.friend}, disabled=${homer.disabled}, admin=${homer.admin})",
+            "User(firstname=${homer.firstname}, lastname=${homer.lastname}, email=${homer.email}, password=[redacted], id=${homer.id}, friend=${homer.friend}, disabled=${homer.disabled}, admin=${homer.admin})",
             homer.toString()
         )
     }

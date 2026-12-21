@@ -8,7 +8,8 @@ import models.User
 import models.Fixtures.users
 
 class UserTest {
-	internal var pacemaker = PacemakerAPI() //uses default url
+	private val local = LocalPacemaker()
+	internal var pacemaker = local.api
 	internal var homer = User("homer", "simpson", "homer@simpson.com", "secret")
 
 	@Before
@@ -18,7 +19,7 @@ class UserTest {
 
 	@After
 	fun tearDown() {
-		//pacemaker.deleteUsers()		
+		local.close()
 	}
 
 	@Test

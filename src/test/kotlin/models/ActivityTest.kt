@@ -1,6 +1,6 @@
 package models
 
-import controllers.PacemakerAPI
+import controllers.LocalPacemaker
 import models.Fixtures.users
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
@@ -12,7 +12,8 @@ import kotlin.test.*
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class ActivityTest {
 
-    var pacemaker = PacemakerAPI()
+    private val local = LocalPacemaker()
+    var pacemaker = local.api
     var homer = User("homer", "simpson", "homer@simpson.com", "secret")
 
     @BeforeAll
@@ -23,6 +24,7 @@ class ActivityTest {
 
     @AfterAll
     fun tearDown() {
+        local.close()
     }
 
     /**
