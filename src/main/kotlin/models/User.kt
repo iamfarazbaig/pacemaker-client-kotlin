@@ -14,4 +14,7 @@ data class User(
 	val id: String = UUID.randomUUID().toString(),
 	val disabled: Boolean = false,
 	val admin: Boolean = false
-)
+) {
+    override fun toString(): String =
+        "User(firstname=$firstname, lastname=$lastname, email=$email, password=[redacted], id=$id, friend=$friend, disabled=$disabled, admin=$admin)"
+}
